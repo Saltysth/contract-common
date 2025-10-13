@@ -1,0 +1,47 @@
+package com.contract.common.feign;
+
+
+import com.contract.common.constant.FeignApiPath;
+import com.contract.common.constant.FeignServiceName;
+import com.contract.common.feign.dto.ContractFeignDTO;
+import com.contract.common.feign.dto.ContractPageResultFeignDTO;
+import com.contract.common.feign.dto.ContractQueryFeignDTO;
+import com.contract.common.feign.fallback.ContractFeignClientFallback;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+/**
+ * 合同管理Feign客户端
+ * 提供给其他微服务调用的合同查询接口
+ *
+ * @author SaltyFish
+ * @since 1.0.0
+ */
+@FeignClient(
+    name = FeignServiceName.CONTRACT_MANAGEMENT_SERVICE,
+    path = FeignApiPath.CONTRACT_BASE_PATH,
+    fallback = ContractFeignClientFallback.class
+)
+public interface ContractFeignClient {
+
+    /**
+     * 根据ID查询合同详情
+     *
+     * @param id 合同ID
+     * @return 合同详情DTO，如果不存在返回null
+     */
+    @GetMapping(FeignApiPath.CONTRACT_DETAIL_PATH)
+    ContractFeignDTO getContractById(@PathVariable("id") Long id);
+
+    /**
+     * 根据条件查询合同列表
+     *
+     * @param queryDTO 查询条件
+     * @return 分页查询结果
+     */
+    @PostMapping(FeignApiPath.CONTRACT_SEARCH_PATH)
+    ContractPageResultFeignDTO searchContracts(@RequestBody ContractQueryFeignDTO queryDTO);
+}

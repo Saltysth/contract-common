@@ -1,8 +1,11 @@
-package com.contractreview.common.util;
+package com.contract.common.util;
+
+import lombok.experimental.UtilityClass;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+@UtilityClass
 public class DateUtils {
     
     public static final DateTimeFormatter DEFAULT_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -19,9 +22,5 @@ public class DateUtils {
             return null;
         }
         return LocalDateTime.parse(dateTimeStr, DEFAULT_FORMATTER);
-    }
-    
-    private DateUtils() {
-        // 私有构造函数，防止实例化
     }
 }
