@@ -37,11 +37,6 @@ public class ContractFeignDTO {
     private ContractType contractType;
 
     /**
-     * 合同状态
-     */
-    private ContractStatus contractStatus;
-
-    /**
      * 甲方信息
      */
     private PartyInfoFeignDTO partyA;
@@ -55,11 +50,6 @@ public class ContractFeignDTO {
      * 合同金额
      */
     private BigDecimal contractAmount;
-
-    /**
-     * 货币类型
-     */
-    private Currency currency;
 
     /**
      * 签署日期
@@ -80,11 +70,6 @@ public class ContractFeignDTO {
      * 附件UUID
      */
     private String attachmentUuid;
-
-    /**
-     * 标签列表
-     */
-    private List<String> tags;
 
     /**
      * 创建人ID

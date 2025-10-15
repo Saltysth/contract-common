@@ -30,11 +30,6 @@ public class ContractQueryFeignDTO {
     private List<ContractType> contractTypes;
 
     /**
-     * 合同状态列表
-     */
-    private List<ContractStatus> contractStatuses;
-
-    /**
      * 甲方公司名称（模糊查询）
      */
     private String partyAName;
@@ -83,11 +78,6 @@ public class ContractQueryFeignDTO {
      * 到期日期范围 - 结束日期
      */
     private LocalDate expiryDateEnd;
-
-    /**
-     * 标签列表（包含任一标签）
-     */
-    private List<String> tags;
 
     /**
      * 创建人ID列表
