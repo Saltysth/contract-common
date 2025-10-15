@@ -7,7 +7,11 @@ import com.contract.common.feign.dto.ContractFeignDTO;
 import com.contract.common.feign.dto.ContractPageResultFeignDTO;
 import com.contract.common.feign.dto.ContractQueryFeignDTO;
 import com.contract.common.feign.fallback.ContractFeignClientFallback;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,4 +48,7 @@ public interface ContractFeignClient {
      */
     @PostMapping(FeignApiPath.CONTRACT_SEARCH_PATH)
     ContractPageResultFeignDTO searchContracts(@RequestBody ContractQueryFeignDTO queryDTO);
+
+    @DeleteMapping(FeignApiPath.CONTRACT_DELETE_PATH)
+    ResponseEntity<Boolean> deleteContract(@PathVariable("id") @NotNull @Positive Long id);
 }

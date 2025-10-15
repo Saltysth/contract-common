@@ -5,7 +5,9 @@ import com.contract.common.feign.dto.ContractFeignDTO;
 import com.contract.common.feign.dto.ContractPageResultFeignDTO;
 import com.contract.common.feign.dto.ContractQueryFeignDTO;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.PathVariable;
 
 /**
  * 合同管理Feign客户端降级处理
@@ -28,5 +30,11 @@ public class ContractFeignClientFallback implements ContractFeignClient {
     public ContractPageResultFeignDTO searchContracts(ContractQueryFeignDTO queryDTO) {
         log.warn("合同管理服务不可用，无法查询合同列表，查询条件: {}", queryDTO);
         return ContractPageResultFeignDTO.empty();
+    }
+
+    @Override
+    public ResponseEntity<Boolean> deleteContract(@PathVariable("id") Long id) {
+        log.warn("合同管理服务不可用，无法删除合同，合同ID: {}", id);
+        return ResponseEntity.ok(false);
     }
 }
