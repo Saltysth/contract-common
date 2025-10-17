@@ -22,6 +22,8 @@ public final class FeignApiPath {
      */
     public static final String CONTRACT_DETAIL_PATH = "/{id}";
     public static final String CONTRACT_DELETE_PATH = "/{id}";
+    public static final String CONTRACT_CREATE_PATH = "/{uuid}";
+    public static final String CONTRACT_UPDATE_PATH = "/{id}";
 
     /**
      * 合同列表查询路径

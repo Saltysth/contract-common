@@ -4,10 +4,12 @@ import com.contract.common.feign.ContractFeignClient;
 import com.contract.common.feign.dto.ContractFeignDTO;
 import com.contract.common.feign.dto.ContractPageResultFeignDTO;
 import com.contract.common.feign.dto.ContractQueryFeignDTO;
+import com.contract.common.feign.dto.UpdateContractFeignRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 /**
  * 合同管理Feign客户端降级处理
@@ -19,6 +21,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Slf4j
 @Component
 public class ContractFeignClientFallback implements ContractFeignClient {
+
+    @Override
+    public ContractFeignDTO createContract(@PathVariable("uuid") String uuid) {
+        log.warn("合同管理服务不可用，无法创建合同，合同ID: {}", uuid);
+        return null;
+    }
+
+    @Override
+    public ContractFeignDTO updateContract(@PathVariable("id") Long id,
+        @RequestBody UpdateContractFeignRequest request) {
+        log.warn("合同管理服务不可用，无法更新合同，合同ID: {}", id);
+        return null;
+    }
 
     @Override
     public ContractFeignDTO getContractById(Long id) {
@@ -33,8 +48,8 @@ public class ContractFeignClientFallback implements ContractFeignClient {
     }
 
     @Override
-    public ResponseEntity<Boolean> deleteContract(@PathVariable("id") Long id) {
+    public Boolean deleteContract(@PathVariable("id") Long id) {
         log.warn("合同管理服务不可用，无法删除合同，合同ID: {}", id);
-        return ResponseEntity.ok(false);
+        return false;
     }
 }

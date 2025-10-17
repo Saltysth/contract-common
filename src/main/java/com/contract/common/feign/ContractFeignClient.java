@@ -6,15 +6,17 @@ import com.contract.common.constant.FeignServiceName;
 import com.contract.common.feign.dto.ContractFeignDTO;
 import com.contract.common.feign.dto.ContractPageResultFeignDTO;
 import com.contract.common.feign.dto.ContractQueryFeignDTO;
+import com.contract.common.feign.dto.UpdateContractFeignRequest;
 import com.contract.common.feign.fallback.ContractFeignClientFallback;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 /**
@@ -30,6 +32,27 @@ import org.springframework.web.bind.annotation.RequestBody;
     fallback = ContractFeignClientFallback.class
 )
 public interface ContractFeignClient {
+    /**
+     * 创建合同
+     *
+     * @param uuid 文件UUID
+     * @return 创建结果
+     */
+    @PostMapping(FeignApiPath.CONTRACT_CREATE_PATH)
+    ContractFeignDTO createContract(@PathVariable("uuid") String uuid);
+
+
+    /**
+     * 更新合同信息
+     *
+     * @param id      合同ID
+     * @param request 更新请求
+     * @return 更新后的合同信息
+     */
+    @PutMapping(FeignApiPath.CONTRACT_UPDATE_PATH)
+    ContractFeignDTO updateContract(
+        @PathVariable("id") @NotNull @Positive Long id,
+        @Valid @RequestBody UpdateContractFeignRequest request);
 
     /**
      * 根据ID查询合同详情
@@ -49,6 +72,12 @@ public interface ContractFeignClient {
     @PostMapping(FeignApiPath.CONTRACT_SEARCH_PATH)
     ContractPageResultFeignDTO searchContracts(@RequestBody ContractQueryFeignDTO queryDTO);
 
+    /**
+     * 删除合同
+     *
+     * @param id 合同ID
+     * @return 删除结果
+     */
     @DeleteMapping(FeignApiPath.CONTRACT_DELETE_PATH)
-    ResponseEntity<Boolean> deleteContract(@PathVariable("id") @NotNull @Positive Long id);
+    Boolean deleteContract(@PathVariable("id") @NotNull @Positive Long id);
 }
