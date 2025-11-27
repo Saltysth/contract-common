@@ -2,13 +2,13 @@ package com.contract.common.feign;
 
 import com.contract.common.constant.FeignApiPath;
 import com.contract.common.constant.FeignServiceName;
-import com.contract.common.feign.dto.TriggerClauseExtractionFeignDTO;
+import com.contract.common.dto.TriggerClauseExtractionResponse;
 import com.contract.common.feign.fallback.ClauseExtractionFeignClientFallback;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 
 /**
  * 条款抽取管理Feign客户端
@@ -33,6 +33,6 @@ public interface ClauseExtractionFeignClient {
      * @return 触发结果
      */
     @PostMapping(FeignApiPath.CLAUSE_EXTRACTION_TRIGGER_PATH)
-    TriggerClauseExtractionFeignDTO triggerClauseExtraction(
+    TriggerClauseExtractionResponse triggerClauseExtraction(
         @PathVariable("contractId") @NotNull @Positive Long contractId);
 }

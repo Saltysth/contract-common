@@ -77,13 +77,14 @@ public final class FeignApiPath {
     public static final String REVIEW_RULE_APPLICABLE_PATH = "/applicable";
 
     /**
-     * 条款抽取管理Feign接口基础路径
-     */
-    public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management";
-
-    /**
      * 条款抽取触发路径
      */
-    public static final String CLAUSE_EXTRACTION_TRIGGER_PATH = "/api/v1/clause-extractions/contract/{contractId}/trigger";
+    public static final String CLAUSE_EXTRACTION_TRIGGER_PATH = "/contract/{contractId}/trigger";
+
+
+    /**
+     * 条款抽取管理Feign接口基础路径
+     */
+    public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management/feign/v1//clause-extractions";
 
 }

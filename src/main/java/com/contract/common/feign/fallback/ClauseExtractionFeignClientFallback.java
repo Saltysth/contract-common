@@ -1,7 +1,7 @@
 package com.contract.common.feign.fallback;
 
+import com.contract.common.dto.TriggerClauseExtractionResponse;
 import com.contract.common.feign.ClauseExtractionFeignClient;
-import com.contract.common.feign.dto.TriggerClauseExtractionFeignDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -18,18 +18,9 @@ import java.time.LocalDateTime;
 public class ClauseExtractionFeignClientFallback implements ClauseExtractionFeignClient {
 
     @Override
-    public TriggerClauseExtractionFeignDTO triggerClauseExtraction(Long contractId) {
+    public TriggerClauseExtractionResponse triggerClauseExtraction(Long contractId) {
         log.error("触发条款抽取失败，服务降级处理: contractId={}", contractId);
 
-        TriggerClauseExtractionFeignDTO fallbackResponse = new TriggerClauseExtractionFeignDTO();
-        fallbackResponse.setContractId(contractId);
-        fallbackResponse.setExtractionId(null);
-        fallbackResponse.setAttachmentUuid(null);
-        fallbackResponse.setExtractionStatus("SERVICE_UNAVAILABLE");
-        fallbackResponse.setIsNewTask(false);
-        fallbackResponse.setMessage("条款抽取服务暂时不可用，请稍后重试");
-        fallbackResponse.setCreatedTime(LocalDateTime.now());
-
-        return fallbackResponse;
+        return TriggerClauseExtractionResponse.error(contractId, "条款抽取服务暂时不可用，请稍后重试");
     }
 }
