@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RequestBody;
  */
 @FeignClient(
     name = FeignServiceName.CONTRACT_MANAGEMENT_SERVICE,
+    contextId = "ContractFeignClient",
     path = FeignApiPath.CONTRACT_BASE_PATH,
     fallback = ContractFeignClientFallback.class
 )

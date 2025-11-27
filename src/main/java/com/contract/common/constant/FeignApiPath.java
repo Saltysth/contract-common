@@ -30,4 +30,60 @@ public final class FeignApiPath {
      */
     public static final String CONTRACT_SEARCH_PATH = "/search";
 
+    /**
+     * 提示词管理Feign接口基础路径
+     */
+    public static final String PROMPT_BASE_PATH = "/contract-management/feign/v1/prompts";
+
+    /**
+     * 提示词详情查询路径
+     */
+    public static final String PROMPT_DETAIL_PATH = "/{id}";
+
+    /**
+     * 提示词状态管理路径
+     */
+    public static final String PROMPT_ENABLE_PATH = "/{id}/enable";
+    public static final String PROMPT_DISABLE_PATH = "/{id}/disable";
+
+    /**
+     * 提示词列表查询路径
+     */
+    public static final String PROMPT_SEARCH_PATH = "/search";
+    public static final String PROMPT_ENABLED_LIST_PATH = "/enabled";
+    public static final String PROMPT_ENABLED_BY_TYPE_PATH = "/enabled/{type}";
+
+    /**
+     * 审查规则管理Feign接口基础路径
+     */
+    public static final String REVIEW_RULE_BASE_PATH = "/contract-management/feign/v1/review-rules";
+
+    /**
+     * 审查规则详情查询路径
+     */
+    public static final String REVIEW_RULE_DETAIL_PATH = "/{id}";
+
+    /**
+     * 审查规则状态管理路径
+     */
+    public static final String REVIEW_RULE_ENABLE_PATH = "/{id}/enable";
+    public static final String REVIEW_RULE_DISABLE_PATH = "/{id}/disable";
+
+    /**
+     * 审查规则列表查询路径
+     */
+    public static final String REVIEW_RULE_SEARCH_PATH = "/search";
+    public static final String REVIEW_RULE_ENABLED_LIST_PATH = "/enabled";
+    public static final String REVIEW_RULE_APPLICABLE_PATH = "/applicable";
+
+    /**
+     * 条款抽取管理Feign接口基础路径
+     */
+    public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management";
+
+    /**
+     * 条款抽取触发路径
+     */
+    public static final String CLAUSE_EXTRACTION_TRIGGER_PATH = "/api/v1/clause-extractions/contract/{contractId}/trigger";
+
 }
