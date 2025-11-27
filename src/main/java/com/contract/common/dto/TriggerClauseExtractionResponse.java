@@ -23,6 +23,8 @@ public class TriggerClauseExtractionResponse {
 
     private String errorMessage;
 
+    private Integer extractedClauseNumber;
+
 
     public static TriggerClauseExtractionResponse error(Long contractId, String errorMessage) {
         TriggerClauseExtractionResponse response = new TriggerClauseExtractionResponse();
