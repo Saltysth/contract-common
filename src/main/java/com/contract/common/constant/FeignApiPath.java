@@ -81,10 +81,15 @@ public final class FeignApiPath {
      */
     public static final String CLAUSE_EXTRACTION_TRIGGER_PATH = "/contract/{contractId}/trigger";
 
+    /**
+     * 条款抽取删除路径
+     */
+    public static final String CLAUSE_EXTRACTION_DELETE_PATH = "/contract/{contractId}";
+
 
     /**
      * 条款抽取管理Feign接口基础路径
      */
-    public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management/feign/v1//clause-extractions";
+    public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management/feign/v1/clause-extractions";
 
 }

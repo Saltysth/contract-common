@@ -2,11 +2,13 @@ package com.contract.common.feign;
 
 import com.contract.common.constant.FeignApiPath;
 import com.contract.common.constant.FeignServiceName;
+import com.contract.common.dto.DeleteClauseExtractionResponse;
 import com.contract.common.dto.TriggerClauseExtractionResponse;
 import com.contract.common.feign.fallback.ClauseExtractionFeignClientFallback;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -34,5 +36,16 @@ public interface ClauseExtractionFeignClient {
      */
     @PostMapping(FeignApiPath.CLAUSE_EXTRACTION_TRIGGER_PATH)
     TriggerClauseExtractionResponse triggerClauseExtraction(
+        @PathVariable("contractId") @NotNull @Positive Long contractId);
+
+    /**
+     * 删除条款抽取任务和对应的条款
+     * 根据合同ID删除对应的条款抽取记录和所有相关条款（软删除）
+     *
+     * @param contractId 合同ID
+     * @return 删除结果
+     */
+    @DeleteMapping(FeignApiPath.CLAUSE_EXTRACTION_DELETE_PATH)
+    DeleteClauseExtractionResponse deleteClauseExtraction(
         @PathVariable("contractId") @NotNull @Positive Long contractId);
 }
