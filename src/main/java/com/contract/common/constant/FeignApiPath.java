@@ -92,4 +92,29 @@ public final class FeignApiPath {
      */
     public static final String CLAUSE_EXTRACTION_BASE_PATH = "/contract-management/feign/v1/clause-extractions";
 
+    /**
+     * 条款管理Feign接口基础路径
+     */
+    public static final String CLAUSE_BASE_PATH = "/contract-management/feign/v1/clauses";
+
+    /**
+     * 条款详情查询路径
+     */
+    public static final String CLAUSE_DETAIL_PATH = "/{id}";
+
+    /**
+     * 根据抽取任务ID查询条款路径
+     */
+    public static final String CLAUSE_BY_EXTRACTION_TASK_PATH = "/extraction-task/{extractionTaskId}";
+
+    /**
+     * 根据合同ID查询条款路径
+     */
+    public static final String CLAUSE_BY_CONTRACT_PATH = "/contract/{contractId}";
+
+    /**
+     * 条款列表查询路径
+     */
+    public static final String CLAUSE_SEARCH_PATH = "/search";
+
 }
