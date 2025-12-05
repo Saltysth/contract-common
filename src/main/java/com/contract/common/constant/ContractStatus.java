@@ -8,11 +8,12 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * 合同状态枚举
+ * 合同状态枚举 @see ExecutorStatus
  *
  * @author SaltyFish
  * @since 1.0.0
  */
+@Deprecated
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public enum ContractStatus {
