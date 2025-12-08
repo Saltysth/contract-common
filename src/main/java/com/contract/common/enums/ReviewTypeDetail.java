@@ -1,5 +1,7 @@
 package com.contract.common.enums;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;
 
 /**
@@ -24,4 +26,22 @@ public enum ReviewTypeDetail {
         this.description = description;
     }
 
+    @JsonValue
+    @Override
+    public String toString() {
+        return this.name();
+    }
+
+    @JsonCreator
+    public static ReviewTypeDetail fromString(String value) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            return ReviewTypeDetail.valueOf(value);
+        } catch (IllegalArgumentException e) {
+            // 可以在这里添加日志记录
+            throw new IllegalArgumentException("Unknown ReviewTypeDetail: " + value, e);
+        }
+    }
 }
