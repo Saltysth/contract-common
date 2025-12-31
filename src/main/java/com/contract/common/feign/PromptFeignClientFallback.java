@@ -42,6 +42,12 @@ public class PromptFeignClientFallback implements PromptFeignClient {
     }
 
     @Override
+    public PromptPageResultFeignDTO searchPrompts(PromptQueryFeignDTO queryDTO, String authHeader) {
+        log.warn("合同管理服务不可用，无法分页查询提示词，查询条件: {}", queryDTO);
+        return PromptPageResultFeignDTO.Builder.empty();
+    }
+
+    @Override
     public Boolean enablePrompt(Long id) {
         log.warn("合同管理服务不可用，无法启用提示词，提示词ID: {}", id);
         return false;

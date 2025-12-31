@@ -36,6 +36,12 @@ public class ReviewRuleFeignClientFallback implements ReviewRuleFeignClient {
     }
 
     @Override
+    public ReviewRulePageResultFeignDTO searchReviewRules(ReviewRuleQueryFeignDTO queryDTO, String authHeader) {
+        log.warn("合同管理服务不可用，无法分页查询审查规则，查询条件: {}", queryDTO);
+        return ReviewRulePageResultFeignDTO.Builder.empty();
+    }
+
+    @Override
     public ReviewRulePageResultFeignDTO searchReviewRules(ReviewRuleQueryFeignDTO queryDTO) {
         log.warn("合同管理服务不可用，无法分页查询审查规则，查询条件: {}", queryDTO);
         return ReviewRulePageResultFeignDTO.Builder.empty();

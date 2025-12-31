@@ -59,6 +59,9 @@ public interface PromptFeignClient {
      * @return 分页查询结果
      */
     @PostMapping(FeignApiPath.PROMPT_SEARCH_PATH)
+    PromptPageResultFeignDTO searchPrompts(@RequestBody PromptQueryFeignDTO queryDTO, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader);
+
+    @PostMapping(FeignApiPath.PROMPT_SEARCH_PATH)
     PromptPageResultFeignDTO searchPrompts(@RequestBody PromptQueryFeignDTO queryDTO);
 
     /**

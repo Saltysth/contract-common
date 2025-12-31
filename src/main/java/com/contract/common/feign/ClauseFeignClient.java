@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.List;
 
@@ -53,6 +54,9 @@ public interface ClauseFeignClient {
      * @param contractId 合同ID
      * @return 条款列表
      */
+    @GetMapping(FeignApiPath.CLAUSE_BY_CONTRACT_PATH)
+    List<ClauseFeignDTO> getClausesByContractId(@PathVariable("contractId") Long contractId, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader);
+
     @GetMapping(FeignApiPath.CLAUSE_BY_CONTRACT_PATH)
     List<ClauseFeignDTO> getClausesByContractId(@PathVariable("contractId") Long contractId);
 

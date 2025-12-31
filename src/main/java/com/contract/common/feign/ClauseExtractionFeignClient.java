@@ -11,6 +11,7 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 /**
  * 条款抽取管理Feign客户端
@@ -36,7 +37,10 @@ public interface ClauseExtractionFeignClient {
      */
     @PostMapping(FeignApiPath.CLAUSE_EXTRACTION_TRIGGER_PATH)
     TriggerClauseExtractionResponse triggerClauseExtraction(
-        @PathVariable("contractId") @NotNull @Positive Long contractId);
+        @PathVariable("contractId") @NotNull @Positive Long contractId, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader);
+
+    @PostMapping(FeignApiPath.CLAUSE_EXTRACTION_TRIGGER_PATH)
+    TriggerClauseExtractionResponse triggerClauseExtraction(@PathVariable("contractId") @NotNull @Positive Long contractId);
 
     /**
      * 删除条款抽取任务和对应的条款

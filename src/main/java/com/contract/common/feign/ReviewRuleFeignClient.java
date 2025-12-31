@@ -62,6 +62,9 @@ public interface ReviewRuleFeignClient {
      * @return 分页查询结果
      */
     @PostMapping(FeignApiPath.REVIEW_RULE_SEARCH_PATH)
+    ReviewRulePageResultFeignDTO searchReviewRules(@RequestBody ReviewRuleQueryFeignDTO queryDTO, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader);
+
+    @PostMapping(FeignApiPath.REVIEW_RULE_SEARCH_PATH)
     ReviewRulePageResultFeignDTO searchReviewRules(@RequestBody ReviewRuleQueryFeignDTO queryDTO);
 
     /**
