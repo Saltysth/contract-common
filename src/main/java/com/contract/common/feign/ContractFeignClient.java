@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 /**
  * 合同管理Feign客户端
@@ -63,6 +64,9 @@ public interface ContractFeignClient {
      */
     @GetMapping(FeignApiPath.CONTRACT_DETAIL_PATH)
     ContractFeignDTO getContractById(@PathVariable("id") Long id);
+
+    @GetMapping(FeignApiPath.CONTRACT_DETAIL_PATH)
+    ContractFeignDTO getContractById(@PathVariable("id") Long id, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader);
 
     /**
      * 根据条件查询合同列表

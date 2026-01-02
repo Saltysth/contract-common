@@ -6,10 +6,10 @@ import com.contract.common.feign.dto.ContractPageResultFeignDTO;
 import com.contract.common.feign.dto.ContractQueryFeignDTO;
 import com.contract.common.feign.dto.UpdateContractFeignRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 
 /**
  * 合同管理Feign客户端降级处理
@@ -37,6 +37,12 @@ public class ContractFeignClientFallback implements ContractFeignClient {
 
     @Override
     public ContractFeignDTO getContractById(Long id) {
+        log.warn("合同管理服务不可用，无法查询合同详情，合同ID: {}", id);
+        return null;
+    }
+
+    @Override
+    public ContractFeignDTO getContractById(Long id, @RequestHeader(name = "X-Internal-Auth-Secret", required = false) String authHeader) {
         log.warn("合同管理服务不可用，无法查询合同详情，合同ID: {}", id);
         return null;
     }
